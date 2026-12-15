@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
+  <script src="card.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -20,6 +22,8 @@
           <li><a href="">Accueil</a></li>
           <li><a href="">Nos smartphones</a></li>
           <li><a href="">Contact</a></li>
+          <li><a href="favorites.html"><i class="fa-solid fa-heart" aria-hidden="true"></i> Favoris : <span id="favorites-count">0</span></a></li>
+          <li><a href="cart.html"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Panier</a></li>
         </ul>
       </nav>
     </div>
@@ -40,7 +44,7 @@
         <h2 id="catalog-title">Les smartphones</h2>
       </div>
 
-      <section class="controls hidden" aria-label="Filtres et recherche des produits">
+      <section class="controls" aria-label="Filtres et recherche des produits">
         <div class="control-group">
           <label for="sort-products">Trier les produits</label>
           <select id="sort-products" name="sort">
@@ -56,6 +60,7 @@
         <fieldset class="control-group brand-filter">
           <legend>Filtrer par marque</legend>
           <div class="brand-options flex flex-wrap">
+            <label><input type="radio" name="brand" value="" checked> Toutes</label>
             <label><input type="radio" name="brand" value="Samsung"> Samsung</label>
             <label><input type="radio" name="brand" value="Apple"> Apple</label>
             <label><input type="radio" name="brand" value="Vivo"> Vivo</label>
@@ -82,7 +87,7 @@
         <!-- Les cartes produits seront ajoutées ici par JavaScript -->
 
         <!-- Exemple final carte produit à intégrer avec JS -->
-        <article class="product-card">
+        <!-- <article class="product-card">
           <div class="product-image">
             <img src="data/smartphones/media/iphone-5s/thumbnail.webp" alt="iPhone 5s, vue de face">
             <div class="favorite-button-wrapper hidden">
@@ -102,7 +107,7 @@
             </div>
             <p class="product-price">199,99 €</p>
           </div>
-        </article>
+        </article> -->
       </section>
     </section>
   </main>

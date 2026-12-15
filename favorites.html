@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vos smartphones favoris dans la boutique La Toile.">
+  <title>Mes favoris — La Toile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="card.js" defer></script>
+  <script src="favorites.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container flex align-center space-between">
+      <a class="brand-logo" href="index.html" aria-label="La Toile, accueil">la toile<span>.</span></a>
+      <nav aria-label="Navigation principale">
+        <ul class="main-menu flex align-center">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="index.html#produits">Nos smartphones</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="favorites.html"><i class="fa-solid fa-heart" aria-hidden="true"></i> Favoris : <span id="favorites-count">0</span></a></li>
+          <li><a href="cart.html"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Panier</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="catalog container" aria-labelledby="favorites-title">
+      <div class="section-heading">
+        <p class="eyebrow">Ma sélection</p>
+        <h2 id="favorites-title">Mes favoris</h2>
+      </div>
+      <section id="productsContainer" class="products flex flex-wrap" aria-label="Liste des favoris"></section>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-content flex flex-wrap space-between">
+      <section class="footer-section">
+        <a class="brand-logo footer-logo" href="index.html">la toile<span>.</span></a>
+        <p>La technologie qui vous ressemble.</p>
+      </section>
+      <section class="footer-section">
+        <h2>Besoin d’aide ?</h2>
+        <p><a href="index.html#contact">Contactez notre équipe</a></p>
+      </section>
+    </div>
+    <p class="copyright">© La Toile</p>
+  </footer>
+</body>
+</html>
