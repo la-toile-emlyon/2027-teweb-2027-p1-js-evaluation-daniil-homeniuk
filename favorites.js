@@ -1,9 +1,7 @@
 const folderName = "smartphones";
-let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+let favorites = getFavorites();
 
 const productsContainer = document.querySelector("#productsContainer");
-const favoritesCount = document.querySelector("#favorites-count");
-favoritesCount.textContent = favorites.length;
 
 fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
   const favoriteProducts = data.products.filter(product => favorites.includes(product.id));
@@ -17,8 +15,8 @@ fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
     const favoriteButton = card.querySelector(".favorite-button");
     favoriteButton.addEventListener("click", () => {
       favorites = favorites.filter(id => id !== product.id);
-      localStorage.setItem("favorites", JSON.stringify(favorites));
-      favoritesCount.textContent = favorites.length;
+      saveFavorites(favorites);
+      updateCounts();
       bump(favoritesCount);
       removeWithAnimation(card);
     });

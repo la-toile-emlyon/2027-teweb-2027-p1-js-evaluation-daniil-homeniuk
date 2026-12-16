@@ -1,10 +1,6 @@
 const folderName = "smartphones";
 const params = new URLSearchParams(document.location.search);
 const productId = params.get("id");
-const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
-document.querySelector("#favorites-count").textContent = favorites.length;
-const cart = JSON.parse(localStorage.getItem("cart")) || [];
-document.querySelector("#cart-count").textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
 
 fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
   const product = data.products.find(p => p.id === Number(productId));

@@ -30,17 +30,20 @@ const createProductCard = (product) => {
 }
 
 const addToCart = (id, button) => {
-  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cart = getCart();
   const item = cart.find(item => item.id === id);
   if (item) {
     item.quantity++;
   } else {
     cart.push({ id: id, quantity: 1 });
   }
-  localStorage.setItem("cart", JSON.stringify(cart));
-  updateCartCount();
-  bump(document.querySelector("#cart-count"));
+  saveCart(cart);
+  updateCounts();
+  bump(cartCount);
+  showAdded(button);
+}
 
+const showAdded = (button) => {
   button.classList.add("added");
   button.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Ajouté';
   clearTimeout(button.timer);
@@ -49,21 +52,3 @@ const addToCart = (id, button) => {
     button.textContent = "Ajouter au panier";
   }, 1500);
 }
-
-const bump = (element) => {
-  element.classList.remove("bump");
-  void element.offsetWidth;
-  element.classList.add("bump");
-}
-
-const removeWithAnimation = (element) => {
-  element.classList.add("removing");
-  element.addEventListener("animationend", () => element.remove(), { once: true });
-}
-
-const updateCartCount = () => {
-  const cart = JSON.parse(localStorage.getItem("cart")) || [];
-  document.querySelector("#cart-count").textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
-}
-
-updateCartCount();

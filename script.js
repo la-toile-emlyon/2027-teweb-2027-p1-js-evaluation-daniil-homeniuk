@@ -1,6 +1,6 @@
 const folderName = "smartphones";
 let products;
-let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+let favorites = getFavorites();
 
 const productsContainer = document.querySelector("#productsContainer");
 const sortSelect = document.querySelector("#sort-products");
@@ -9,7 +9,6 @@ const maxPriceInput = document.querySelector("#max-price");
 const maxPriceHint = document.querySelector('label[for="max-price"] .control-hint');
 const searchInput = document.querySelector("#search-products");
 const searchButton = document.querySelector(".search-fields button");
-const favoritesCount = document.querySelector("#favorites-count");
 
 fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
   console.log(data);
@@ -17,7 +16,6 @@ fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
 
   // Ecrivez ici le code à exécuter pour afficher les produits dans la page HTML
   displayProducts(products);
-  favoritesCount.textContent = favorites.length;
 
   sortSelect.addEventListener("change", updateProducts);
   brandInputs.forEach(input => input.addEventListener("change", updateProducts));
@@ -50,8 +48,8 @@ const displayProducts = (list) => {
       } else {
         favorites.push(product.id);
       }
-      localStorage.setItem("favorites", JSON.stringify(favorites));
-      favoritesCount.textContent = favorites.length;
+      saveFavorites(favorites);
+      updateCounts();
       bump(favoritesCount);
     });
 
