@@ -31,21 +31,22 @@ const createProductCard = (product) => {
 
 const addToCart = (id, button) => {
   const cart = getCart();
-  const item = cart.find(item => item.id === id);
+  let item = cart.find(item => item.id === id);
   if (item) {
     item.quantity++;
   } else {
-    cart.push({ id: id, quantity: 1 });
+    item = { id: id, quantity: 1 };
+    cart.push(item);
   }
   saveCart(cart);
   updateCounts();
   bump(cartCount);
-  showAdded(button);
+  showAdded(button, item.quantity);
 }
 
-const showAdded = (button) => {
+const showAdded = (button, quantity) => {
   button.classList.add("added");
-  button.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Ajouté';
+  button.innerHTML = `<i class="fa-solid fa-check" aria-hidden="true"></i> Ajouté (${quantity} dans le panier)`;
   clearTimeout(button.timer);
   button.timer = setTimeout(() => {
     button.classList.remove("added");
