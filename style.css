@@ -182,6 +182,24 @@ h3 {
   border-radius: var(--radius);
 }
 
+.cart-item label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cart-item input {
+  width: 84px;
+  min-height: 44px;
+  padding: 8px 10px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
 .control-group input[type="range"] { width: 100%; }
 .control-group input[type="range"],
 .brand-options input { accent-color: var(--primary); }
