@@ -5,6 +5,11 @@ const cartContainer = document.querySelector("#cartContainer");
 const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
 document.querySelector("#favorites-count").textContent = favorites.length;
 
+const updateCartCount = () => {
+  document.querySelector("#cart-count").textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+}
+updateCartCount();
+
 fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
   cart.forEach(item => {
     const product = data.products.find(product => product.id === item.id);
@@ -27,12 +32,14 @@ fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
     row.querySelector("input").addEventListener("change", (event) => {
       item.quantity = Number(event.target.value);
       localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
     });
 
     row.querySelector("button").addEventListener("click", () => {
       cart = cart.filter(cartItem => cartItem.id !== item.id);
       localStorage.setItem("cart", JSON.stringify(cart));
       row.remove();
+      updateCartCount();
     });
   });
 });

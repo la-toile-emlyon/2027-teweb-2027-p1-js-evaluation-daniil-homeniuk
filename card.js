@@ -38,4 +38,12 @@ const addToCart = (id) => {
     cart.push({ id: id, quantity: 1 });
   }
   localStorage.setItem("cart", JSON.stringify(cart));
+  updateCartCount();
 }
+
+const updateCartCount = () => {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  document.querySelector("#cart-count").textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+}
+
+updateCartCount();
