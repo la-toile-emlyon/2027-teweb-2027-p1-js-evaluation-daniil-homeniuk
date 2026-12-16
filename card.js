@@ -29,7 +29,7 @@ const createProductCard = (product) => {
   `;
 }
 
-const addToCart = (id) => {
+const addToCart = (id, button) => {
   const cart = JSON.parse(localStorage.getItem("cart")) || [];
   const item = cart.find(item => item.id === id);
   if (item) {
@@ -39,6 +39,26 @@ const addToCart = (id) => {
   }
   localStorage.setItem("cart", JSON.stringify(cart));
   updateCartCount();
+  bump(document.querySelector("#cart-count"));
+
+  button.classList.add("added");
+  button.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Ajouté';
+  clearTimeout(button.timer);
+  button.timer = setTimeout(() => {
+    button.classList.remove("added");
+    button.textContent = "Ajouter au panier";
+  }, 1500);
+}
+
+const bump = (element) => {
+  element.classList.remove("bump");
+  void element.offsetWidth;
+  element.classList.add("bump");
+}
+
+const removeWithAnimation = (element) => {
+  element.classList.add("removing");
+  element.addEventListener("animationend", () => element.remove(), { once: true });
 }
 
 const updateCartCount = () => {

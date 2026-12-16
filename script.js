@@ -52,10 +52,11 @@ const displayProducts = (list) => {
       }
       localStorage.setItem("favorites", JSON.stringify(favorites));
       favoritesCount.textContent = favorites.length;
+      bump(favoritesCount);
     });
 
     const cartButton = card.querySelector(".add-to-cart");
-    cartButton.addEventListener("click", () => addToCart(product.id));
+    cartButton.addEventListener("click", () => addToCart(product.id, cartButton));
   });
 }
 

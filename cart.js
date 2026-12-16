@@ -38,7 +38,8 @@ fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
     row.querySelector("button").addEventListener("click", () => {
       cart = cart.filter(cartItem => cartItem.id !== item.id);
       localStorage.setItem("cart", JSON.stringify(cart));
-      row.remove();
+      row.classList.add("removing");
+      row.addEventListener("animationend", () => row.remove(), { once: true });
       updateCartCount();
     });
   });

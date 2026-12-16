@@ -19,10 +19,11 @@ fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
       favorites = favorites.filter(id => id !== product.id);
       localStorage.setItem("favorites", JSON.stringify(favorites));
       favoritesCount.textContent = favorites.length;
-      card.remove();
+      bump(favoritesCount);
+      removeWithAnimation(card);
     });
 
     const cartButton = card.querySelector(".add-to-cart");
-    cartButton.addEventListener("click", () => addToCart(product.id));
+    cartButton.addEventListener("click", () => addToCart(product.id, cartButton));
   });
 });
