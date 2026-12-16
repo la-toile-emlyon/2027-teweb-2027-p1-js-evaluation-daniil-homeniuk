@@ -367,7 +367,7 @@ h3 {
 }
 
 .add-to-cart { margin-top: auto; }
-.add-to-cart.added { background: #2e9d5b; }
+.button.added { background: #2e9d5b; }
 .product-brand { color: var(--primary); font-size: 13px; font-weight: 600; }
 .product-info h3 { margin: 4px 0 12px; font-size: 22px; }
 .product-description,

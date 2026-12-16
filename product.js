@@ -11,6 +11,12 @@ fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
   }
 
   displayProduct(product);
+
+  const addButton = document.querySelector(".product-add-button");
+  const quantityInput = document.querySelector("#quantity");
+  addButton.addEventListener("click", () => {
+    addToCart(product.id, addButton, Number(quantityInput.value));
+  });
 });
 
 const displayProduct = (product) => {

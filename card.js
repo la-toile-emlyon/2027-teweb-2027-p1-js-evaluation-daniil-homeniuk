@@ -29,13 +29,13 @@ const createProductCard = (product) => {
   `;
 }
 
-const addToCart = (id, button) => {
+const addToCart = (id, button, quantity = 1) => {
   const cart = getCart();
   let item = cart.find(item => item.id === id);
   if (item) {
-    item.quantity++;
+    item.quantity += quantity;
   } else {
-    item = { id: id, quantity: 1 };
+    item = { id: id, quantity: quantity };
     cart.push(item);
   }
   saveCart(cart);
@@ -45,11 +45,14 @@ const addToCart = (id, button) => {
 }
 
 const showAdded = (button, quantity) => {
+  if (!button.originalHTML) {
+    button.originalHTML = button.innerHTML;
+  }
   button.classList.add("added");
   button.innerHTML = `<i class="fa-solid fa-check" aria-hidden="true"></i> Ajouté (${quantity} dans le panier)`;
   clearTimeout(button.timer);
   button.timer = setTimeout(() => {
     button.classList.remove("added");
-    button.textContent = "Ajouter au panier";
+    button.innerHTML = button.originalHTML;
   }, 1500);
 }
