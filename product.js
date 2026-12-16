@@ -24,9 +24,15 @@ const displayProduct = (product) => {
   mainImage.src = product.images[0];
   mainImage.alt = `${product.title}, vue principale`;
 
-  document.querySelector(".product-thumbnails").innerHTML = product.images
+  const thumbnails = document.querySelector(".product-thumbnails");
+  thumbnails.innerHTML = product.images
     .map((image, index) => `<img src="${image}" alt="${product.title}, vue ${index + 1}">`)
     .join("");
+
+  const show = createCarousel(document.querySelector(".product-main-image"), product.images);
+  thumbnails.querySelectorAll("img").forEach((thumbnail, index) => {
+    thumbnail.addEventListener("click", () => show(index));
+  });
 
   document.querySelector(".product-summary .product-brand").textContent = product.brand;
   document.querySelector("#product-title").textContent = product.title;

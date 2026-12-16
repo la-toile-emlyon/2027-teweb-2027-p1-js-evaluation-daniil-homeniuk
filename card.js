@@ -5,6 +5,7 @@ const createProductCard = (product) => {
         <a href="product.html?id=${product.id}">
           <img src="${product.thumbnail}" alt="${product.title}, vue de face">
         </a>
+        ${carouselButtons}
         <div class="favorite-button-wrapper hidden">
           <button class="favorite-button" type="button" aria-label="Ajouter ${product.title} aux favoris">
             <i class="fa-regular fa-heart" aria-hidden="true"></i>

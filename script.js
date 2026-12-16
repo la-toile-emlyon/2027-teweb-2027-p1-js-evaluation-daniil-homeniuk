@@ -36,6 +36,7 @@ const displayProducts = (list) => {
     productsContainer.insertAdjacentHTML("beforeend", createProductCard(product));
 
     const card = productsContainer.lastElementChild;
+    createCarousel(card.querySelector(".product-image"), product.images);
     if (favorites.includes(product.id)) {
       card.classList.add("is-favorite");
     }

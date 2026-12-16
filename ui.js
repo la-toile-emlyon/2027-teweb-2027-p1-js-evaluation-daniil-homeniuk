@@ -17,4 +17,28 @@ const removeWithAnimation = (element) => {
   element.addEventListener("animationend", () => element.remove(), { once: true });
 }
 
+const createCarousel = (container, images) => {
+  const img = container.querySelector("img");
+  let index = 0;
+
+  const show = (newIndex) => {
+    index = (newIndex + images.length) % images.length;
+    img.src = images[index];
+  }
+
+  container.querySelector(".carousel-prev").addEventListener("click", () => show(index - 1));
+  container.querySelector(".carousel-next").addEventListener("click", () => show(index + 1));
+
+  return show;
+}
+
+const carouselButtons = `
+  <button class="carousel-button carousel-prev" type="button" aria-label="Image précédente">
+    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+  </button>
+  <button class="carousel-button carousel-next" type="button" aria-label="Image suivante">
+    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+  </button>
+`;
+
 updateCounts();

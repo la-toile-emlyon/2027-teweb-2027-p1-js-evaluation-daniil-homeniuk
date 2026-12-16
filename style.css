@@ -344,6 +344,30 @@ h3 {
   border-radius: 50%;
 }
 
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  color: var(--text);
+  background: #ffffffcc;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.carousel-button:hover { background: var(--surface); }
+.carousel-prev { left: 10px; }
+.carousel-next { right: 10px; }
+
+.product-card .carousel-button { display: none; }
+.product-card:hover .carousel-button,
+.product-card:focus-within .carousel-button { display: flex; }
+
 .product-card.is-favorite .favorite-button-wrapper {
   display: block;
   .fa-regular { display: none; }

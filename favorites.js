@@ -19,6 +19,7 @@ fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
     productsContainer.insertAdjacentHTML("beforeend", createProductCard(product));
 
     const card = productsContainer.lastElementChild;
+    createCarousel(card.querySelector(".product-image"), product.images);
     card.classList.add("is-favorite");
 
     const favoriteButton = card.querySelector(".favorite-button");
