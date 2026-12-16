@@ -35,6 +35,6 @@ fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
     });
 
     const cartButton = card.querySelector(".add-to-cart");
-    cartButton.addEventListener("click", () => addToCart(product.id, cartButton));
+    cartButton.addEventListener("click", () => addToCart(product, cartButton));
   });
 });

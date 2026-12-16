@@ -9,6 +9,7 @@ const maxPriceInput = document.querySelector("#max-price");
 const maxPriceHint = document.querySelector('label[for="max-price"] .control-hint');
 const searchInput = document.querySelector("#search-products");
 const searchButton = document.querySelector(".search-fields button");
+const resetButton = document.querySelector("#reset-filters");
 
 fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
   console.log(data);
@@ -22,7 +23,16 @@ fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
   maxPriceInput.addEventListener("input", updateProducts);
   searchInput.addEventListener("input", updateProducts);
   searchButton.addEventListener("click", updateProducts);
+  resetButton.addEventListener("click", resetFilters);
 });
+
+const resetFilters = () => {
+  sortSelect.value = "";
+  brandInputs[0].checked = true;
+  maxPriceInput.value = maxPriceInput.max;
+  searchInput.value = "";
+  updateProducts();
+}
 
 const displayProducts = (list) => {
   productsContainer.innerHTML = "";
@@ -55,7 +65,7 @@ const displayProducts = (list) => {
     });
 
     const cartButton = card.querySelector(".add-to-cart");
-    cartButton.addEventListener("click", () => addToCart(product.id, cartButton));
+    cartButton.addEventListener("click", () => addToCart(product, cartButton));
   });
 }
 
@@ -64,7 +74,7 @@ const updateProducts = () => {
   const maxPrice = Number(maxPriceInput.value);
   const search = searchInput.value.trim().toLowerCase();
 
-  maxPriceHint.textContent = `(${maxPrice} €)`;
+  maxPriceHint.textContent = `(${maxPrice.toLocaleString("fr-FR")} €)`;
 
   let list = products.filter(product =>
     (brand === "" || product.brand === brand) &&

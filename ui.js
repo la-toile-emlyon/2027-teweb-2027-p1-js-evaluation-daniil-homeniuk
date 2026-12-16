@@ -6,6 +6,8 @@ const updateCounts = () => {
   cartCount.textContent = getCart().reduce((sum, item) => sum + item.quantity, 0);
 }
 
+const formatPrice = (price) => price.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+
 const bump = (element) => {
   element.classList.remove("bump");
   void element.offsetWidth;

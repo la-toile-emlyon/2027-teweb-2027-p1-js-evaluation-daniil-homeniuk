@@ -22,7 +22,7 @@ const createProductCard = (product) => {
             <span class="product-rating"><i class="fa-solid fa-star" aria-hidden="true"></i> ${product.rating}</span>
             <span class="product-stock">${product.stock} en stock</span>
           </div>
-          <p class="product-price">${product.price} €</p>
+          <p class="product-price">${formatPrice(product.price)}</p>
         </a>
         <button class="button button-primary add-to-cart" type="button">Ajouter au panier</button>
       </div>
@@ -30,30 +30,36 @@ const createProductCard = (product) => {
   `;
 }
 
-const addToCart = (id, button, quantity = 1) => {
+const addToCart = (product, button, quantity = 1) => {
   const cart = getCart();
-  let item = cart.find(item => item.id === id);
-  if (item) {
-    item.quantity += quantity;
-  } else {
-    item = { id: id, quantity: quantity };
+  let item = cart.find(item => item.id === product.id);
+  if (!item) {
+    item = { id: product.id, quantity: 0 };
     cart.push(item);
   }
+
+  if (item.quantity + quantity > product.stock) {
+    showOnButton(button, "error", "Stock insuffisant");
+    return;
+  }
+
+  item.quantity += quantity;
   saveCart(cart);
   updateCounts();
   bump(cartCount);
-  showAdded(button, item.quantity);
+  showOnButton(button, "added", `<i class="fa-solid fa-check" aria-hidden="true"></i> Ajouté (${item.quantity} dans le panier)`);
 }
 
-const showAdded = (button, quantity) => {
+const showOnButton = (button, className, html) => {
   if (!button.originalHTML) {
     button.originalHTML = button.innerHTML;
   }
-  button.classList.add("added");
-  button.innerHTML = `<i class="fa-solid fa-check" aria-hidden="true"></i> Ajouté (${quantity} dans le panier)`;
+  button.classList.remove("added", "error");
+  button.classList.add(className);
+  button.innerHTML = html;
   clearTimeout(button.timer);
   button.timer = setTimeout(() => {
-    button.classList.remove("added");
+    button.classList.remove(className);
     button.innerHTML = button.originalHTML;
   }, 1500);
 }

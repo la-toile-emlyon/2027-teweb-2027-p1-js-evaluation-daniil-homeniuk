@@ -15,7 +15,7 @@ fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
   const addButton = document.querySelector(".product-add-button");
   const quantityInput = document.querySelector("#quantity");
   addButton.addEventListener("click", () => {
-    addToCart(product.id, addButton, Number(quantityInput.value));
+    addToCart(product, addButton, Number(quantityInput.value));
   });
 });
 
@@ -47,7 +47,7 @@ const displayProduct = (product) => {
   rating.querySelector(".rating-stars").innerHTML = stars;
   rating.querySelector("span:last-child").textContent = `${product.rating} / 5`;
 
-  document.querySelector(".product-summary .product-price").textContent = `${product.price} €`;
+  document.querySelector(".product-summary .product-price").textContent = formatPrice(product.price);
   const availability = document.querySelector(".product-availability");
   const quantity = document.querySelector("#quantity");
   if (product.stock > 0) {
